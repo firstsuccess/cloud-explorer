@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.zip
+*.sqlite*
+.env
+.env.*
+.monja-cloud-explorer/
+__pycache__/
+

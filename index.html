@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Microsoft 365のファイルとフォルダーを統合閲覧する Monja Cloud Explorer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com; frame-src 'self' https://login.microsoftonline.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Monja Cloud Explorer</title>
+  <link rel="stylesheet" href="./style.css?v=1.0.4">
+  <script type="module" src="./app.js?v=1.0.9"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="mark" aria-hidden="true">M</span><div><span class="product">Monja Cloud Explorer</span><small>Microsoft 365</small></div></div>
+    <div class="header-actions">
+      <span id="account" class="account" hidden></span>
+      <button id="switch" data-t="switch" hidden></button>
+      <button id="logout" data-t="logout" hidden></button>
+      <label class="language"><span>言語/Language/语言</span>
+        <select id="language" aria-label="言語/Language/语言"><option value="ja">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option></select>
+      </label>
+      <button id="help" data-t="help"></button>
+    </div>
+  </header>
+  <main>
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-body">
+        <div class="welcome-mark" aria-hidden="true">▤</div>
+        <h1 id="welcome-title" data-t="welcome"></h1>
+        <p data-t="intro"></p>
+        <div class="actions">
+          <a href="./sign-in.html?account=work" id="login" class="primary auth-link" data-t="workLogin">法人・学校アカウントでログイン</a>
+          <a href="./sign-in.html?account=guest" class="auth-link" data-t="guestLogin">取引先の組織にゲストとしてログイン</a>
+          <a href="./sign-in.html?account=personal" id="personal" class="auth-link" data-t="personalLogin">個人用 OneDrive でログイン</a>
+        </div>
+        <p id="setup-note" class="muted" tabindex="-1" role="status">画面を準備しています。案内が切り替わらない場合はページを再読み込みしてください。</p>
+        <noscript><p>ログインには JavaScript が必要です。</p></noscript>
+      </div>
+      <div class="services"><span>Microsoft Teams</span><span>SharePoint</span><span>OneDrive</span></div>
+    </section>
+    <section id="workspace" class="workspace" hidden>
+      <form id="search" class="toolbar">
+        <button type="button" id="mobile-nav" data-t="navigation" aria-controls="navigation" aria-expanded="false"></button>
+        <div class="search-field"><span aria-hidden="true">⌕</span><input id="keyword" type="search" required maxlength="160" data-placeholder="keyword" data-aria="keyword"></div>
+        <button class="primary" data-t="search"></button>
+        <button type="button" id="conditions" data-t="conditions" aria-expanded="false" aria-controls="filters"></button>
+        <button type="button" id="refresh" data-t="refresh"></button>
+      </form>
+      <form id="filters" class="filters" hidden>
+        <label><span data-t="scope"></span><select id="scope"></select></label>
+        <label><span data-t="target"></span><select id="target"></select></label>
+        <label><span data-t="match"></span><select id="match"></select></label>
+        <label><span data-t="extension"></span><input id="extension" maxlength="12" placeholder="xlsx"></label>
+        <label><span data-t="from"></span><input id="from" type="date"></label>
+        <label><span data-t="to"></span><input id="to" type="date"></label>
+        <p id="search-note" class="muted"></p>
+      </form>
+      <div class="panes" id="panes">
+        <aside id="navigation">
+          <div class="pane-heading"><h2 data-t="navigation"></h2></div>
+          <nav id="tree" data-aria="navigation"></nav>
+          <button id="settings" data-t="settings"></button>
+        </aside>
+        <div id="divider" tabindex="0" role="separator" aria-orientation="vertical" aria-controls="navigation" aria-valuemin="220" aria-valuemax="490" aria-valuenow="280" data-aria="resize"></div>
+        <section id="contents" data-aria="contents">
+          <nav id="crumbs" class="crumbs" data-aria="breadcrumb"></nav>
+          <div class="content-head"><div><h1 id="heading"></h1><p class="muted" id="subtitle"></p></div><label id="folder-order"><input type="checkbox" id="folders-first" checked> <span data-t="foldersFirst"></span></label></div>
+          <div id="context"></div>
+          <div id="rows"></div>
+          <div id="paging"></div>
+        </section>
+      </div>
+    </section>
+    <div id="status" tabindex="-1" role="status" aria-live="polite" class="status"></div>
+  </main>
+  <footer><span>Monja Cloud Explorer</span><span id="counter" data-title="counter">ACCESS: <span id="count">--</span></span></footer>
+  <dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" data-t="close"></button></div><div id="dialog-body"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://login.microsoftonline.com; base-uri 'none'; form-action 'self'">
+  <title>Microsoft ログイン | Monja Cloud Explorer</title>
+  <link rel="stylesheet" href="./style.css?v=1.0.4">
+  <script type="module" src="./sign-in.js?v=1.0.9"></script>
+</head>
+<body>
+  <main class="welcome">
+    <div class="welcome-body">
+      <h1 id="auth-title">Microsoft ログイン</h1>
+      <p id="auth-progress" role="status">認証を準備しています。進まない場合は、ファイルを直接開かず、公開先の HTTPS URL からアクセスしてください。</p>
+      <noscript><p>ログインには JavaScript が必要です。</p></noscript>
+      <form id="guest-form" method="get" action="./sign-in.html" hidden>
+        <input type="hidden" name="account" value="guest">
+        <label for="guest-tenant" id="guest-tenant-label">取引先のテナント ID</label>
+        <input id="guest-tenant" name="tenant" type="text" required maxlength="36" autocomplete="off"
+          pattern="[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}">
+        <button class="primary" id="guest-submit" type="submit">ログイン</button>
+      </form>
+      <div class="actions">
+        <a href="./index.html?auth-return=ok" id="auth-back" class="auth-link">エクスプローラーに戻る</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
