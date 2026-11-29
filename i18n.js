@@ -129,6 +129,7 @@ const messages = {
   network: ['ネットワークに接続できませんでした。', 'Could not connect to the network.', '无法连接网络。'],
   unsafe: ['対応する Microsoft の HTTPS URL を入力してください。', 'Enter a supported Microsoft HTTPS URL.', '请输入受支持的 Microsoft HTTPS URL。'],
   apiError: ['情報を取得できませんでした。', 'Could not retrieve the information.', '无法获取信息。'],
+  sourceCode: ['ソースコード：', 'Source code:', '源代码：'],
   helpBrowse: ['フォルダーを開くと直下の項目を読み込みます。ファイル名や ↗ を押すと Microsoft の公式画面が開きます。', 'Open a folder to load its direct children. Select a file name or ↗ to open it in Microsoft.', '打开文件夹可加载其直接下级项目。点击文件名或 ↗ 可在 Microsoft 中打开。'],
   helpDiscovery: ['サイト検索・フォロー・URL追加でサイトを見つけられます。自動検出は網羅的ではありません。共有項目は検索やアクセス可能なショートカットに現れる場合があります。', 'Use site search, followed sites, or a site URL. Discovery is limited. Shared items may appear in search or accessible shortcuts.', '通过站点搜索、关注的站点或站点 URL 查找。发现范围有限。共享项目可能出现在搜索或可访问的快捷方式中。'],
   helpSearch: ['Teams の保存先は SharePoint と重複します。Teams 検索は開いたチャネルが対象です。個人用アカウントは OneDrive のみ利用できます。', 'Teams files also reside in SharePoint. Teams search covers opened channels. Personal accounts support OneDrive only.', 'Teams 文件也存储在 SharePoint。Teams 搜索仅涵盖已打开的频道。个人帐户仅支持 OneDrive。'],

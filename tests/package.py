@@ -9,7 +9,7 @@ FILES = (
     "index.html", "sign-in.html", "sign-in.js", "app.js", "graph.js", "auth.js", "auth.html", "auth-return.js", "i18n.js", "config.js",
     "style.css", "counter.js", "vendor/msal-browser.min.js", "vendor/MSAL-LICENSE",
 )
-TARGET = ROOT / "Monja-Cloud-Explorer-1.0.9.zip"
+TARGET = ROOT / "Monja-Cloud-Explorer-1.0.10.zip"
 
 if not re.search(r"\bclientId:\s*''", (ROOT / "config.js").read_text(encoding="utf-8")):
     raise SystemExit("Package a clean config.js with an empty clientId.")

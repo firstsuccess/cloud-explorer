@@ -1,7 +1,7 @@
 
 import { configured, allowPersonal, finishSignIn, activeIdentity } from './auth.js?v=1.0.9';
 import { loadAccessCount } from './counter.js';
-import { detectLanguage, languages, translate } from './i18n.js?v=1.0.9';
+import { detectLanguage, languages, translate } from './i18n.js?v=1.0.10';
 import {
   PageCache, GraphTransport, MicrosoftProvider, officialUrl, isFolder, driveIdentity, traceAncestors, withinUrl, graphError
 } from './graph.js?v=1.0.9';
@@ -972,6 +972,11 @@ function paintDialog() {
   body.replaceChildren();
   $('dialog-title').textContent = t(dialogType);
   if (dialogType === 'help') {
+    const source = el('p', t('sourceCode') + ' ');
+    source.append(el('a', 'https://github.com/firstsuccess/cloud-explorer', {
+      href: 'https://github.com/firstsuccess/cloud-explorer', target: '_blank', rel: 'noopener noreferrer'
+    }));
+    body.append(source);
     for (const key of ['helpBrowse', 'helpDiscovery', 'helpSearch', 'helpPrivacy']) body.append(el('p', t(key)));
     return;
   }

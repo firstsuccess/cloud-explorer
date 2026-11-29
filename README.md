@@ -71,7 +71,7 @@ Graph v1.0 の委任された読み取り権限です。ログイン時に、そ
 
 ## さくらのレンタルサーバーへの公開
 
-1. 公開用 `Monja-Cloud-Explorer-1.0.9.zip` を手元で解凍します。新規設置では Entra ID 設定後に展開物の `config.js` を編集します。更新時は既存の Client ID と `allowPersonal` を引き継ぐため、公開中の `config.js` を保持し、ZIP 内の空の設定で上書きしないでください。
+1. 公開用 `Monja-Cloud-Explorer-1.0.10.zip` を手元で解凍します。新規設置では Entra ID 設定後に展開物の `config.js` を編集します。更新時は既存の Client ID と `allowPersonal` を引き継ぐため、公開中の `config.js` を保持し、ZIP 内の空の設定で上書きしないでください。
 2. サーバーコントロールパネルで `first-success.com` の既存の公開フォルダーを確認します。その直下の `portfolio/cloud-explorer/` に展開物を SFTP またはファイルマネージャーで配置します。既存の WordPress ルートや他のアプリのファイルを上書きせず、今回のディレクトリだけを対象にします。
 入口は `index.html` です。互換用の `index.htm` を以前の版で配置した場合は、今回のアプリのディレクトリから取り除いてください。
 
